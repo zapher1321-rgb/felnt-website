@@ -1,0 +1,180 @@
+/* ------------------------------------------------------------------ */
+/* Tokens. Space-separated RGB channels so Tailwind opacity works.     */
+/* Two page themes: light (daytime) and dark (nighttime).             */
+/* Colour beyond black and white is reserved for the accent colour.    */
+/* ------------------------------------------------------------------ */
+
+/* Light theme — daytime default */
+:root,
+html[data-theme="light"] {
+  --bg: 255 255 255;
+  --surface: 248 248 250;
+  --ink: 29 29 31;
+  --muted: 99 99 102;
+  --line: 0 0 0;
+  --ok: 36 138 61;
+  --bad: 215 0 21;
+  --warn: 178 80 0;
+  --accent: 137 180 255; /* electric blue #8AB4FF */
+}
+
+/* Dark theme — nighttime */
+html[data-theme="dark"] {
+  --bg: 5 5 10; /* near-black charcoal, not pure black */
+  --surface: 10 10 15;
+  --ink: 245 245 247; /* bright white headlines, off-white body */
+  --muted: 161 161 166;
+  --line: 255 255 255;
+  --ok: 48 209 88;
+  --bad: 255 69 58;
+  --warn: 255 159 10;
+  --accent: 137 180 255; /* electric blue #8AB4FF */
+}
+
+/* Per-section tone overrides (still work inside either page theme) */
+.tone-light {
+  --bg: 255 255 255;
+  --surface: 248 248 250;
+  --ink: 29 29 31;
+  --muted: 99 99 102;
+  --line: 0 0 0;
+  --ok: 36 138 61;
+  --bad: 215 0 21;
+  --warn: 178 80 0;
+}
+
+.tone-gray {
+  --bg: 245 245 247;
+  --surface: 255 255 255;
+  --ink: 29 29 31;
+  --muted: 99 99 102;
+  --line: 0 0 0;
+  --ok: 36 138 61;
+  --bad: 215 0 21;
+  --warn: 178 80 0;
+}
+
+.tone-dark {
+  --bg: 5 5 10;
+  --surface: 10 10 15;
+  --ink: 245 245 247;
+  --muted: 161 161 166;
+  --line: 255 255 255;
+  --ok: 48 209 88;
+  --bad: 255 69 58;
+  --warn: 255 159 10;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base + Tailwind layers                                             */
+/* ------------------------------------------------------------------ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Type scale. Display tops out at 6rem; tracking never tighter than */
+/* -0.04em. Headings balance their lines.                           */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .display {
+    font-size: clamp(2.75rem, 8.5vw, 6rem);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .headline {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .title {
+    font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    letter-spacing: -0.016em;
+    font-weight: 600;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    color: rgb(var(--muted));
+    text-wrap: pretty;
+  }
+  .copy {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: rgb(var(--muted));
+    text-wrap: pretty;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Focus ring — clear ring in the current ink colour                   */
+/* ------------------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion. Subtle, purposeful, respects prefers-reduced-motion          */
+/* ------------------------------------------------------------------ */
+@keyframes intro {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.intro {
+  animation: intro 900ms var(--ease) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.spin {
+  animation: spin 800ms linear infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .intro,
+  .spinner {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,7 +1,7 @@
 const BASE =
   "inline-flex items-center justify-center gap-2 px-[1.4rem] py-[0.7rem] " +
   "text-[1.0625rem] leading-none tracking-[-0.01em] transition duration-200 ease-apple " +
-  "active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-50";
+  "active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50";
 
 const VARIANTS = {
   primary: "bg-ink text-[var(--accent)] hover:opacity-85 active:scale-[0.98]",

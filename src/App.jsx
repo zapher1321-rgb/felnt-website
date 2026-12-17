@@ -5,6 +5,7 @@ import CompanyView from "./pages/CompanyView";
 import ProductsView from "./pages/ProductsView";
 import FlightRecorderView from "./pages/FlightRecorderView";
 import SocialSyncView from "./pages/SocialSyncView";
+import Waitlist from "./components/Waitlist";
 
 const TABS = ["company", "products", "flight-recorder", "socialsync"];
 

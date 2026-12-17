@@ -137,21 +137,20 @@ html[data-theme="dark"] {
 /* ------------------------------------------------------------------ */
 /* Motion. Subtle, purposeful, respects prefers-reduced-motion          */
 /* ------------------------------------------------------------------ */
-@keyframes intro {
+/* Reveal-on-scroll fade. Applied via var(--d, 0ms) delay per element. */
+@keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
-    filter: blur(8px);
+    transform: translateY(26px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
 .intro {
-  animation: intro 900ms var(--ease) backwards;
+  animation: fade-in-up 1s cubic-bezier(.2, .8, .2, 1) backwards;
   animation-delay: var(--d, 0ms);
 }
 

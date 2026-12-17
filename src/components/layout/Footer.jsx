@@ -46,6 +46,12 @@ export default function Footer({ onNavigate }) {
               <FooterLink href={`${APP_URL}/terms`}>Terms</FooterLink>
             </div>
           </div>
+          <div>
+            <div className="text-[0.75rem] font-semibold">Contact</div>
+            <div className="mt-2">
+              <FooterLink href="mailto:hello@felnt.com">hello@felnt.com</FooterLink>
+            </div>
+          </div>
         </div>
 
         <p className="pt-5 text-[0.75rem] text-muted">

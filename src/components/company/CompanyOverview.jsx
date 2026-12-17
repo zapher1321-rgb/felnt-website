@@ -1,5 +1,6 @@
 import Section from "../ui/Section";
 import { Button } from "../ui/Button";
+import { APP_URL } from "../../config";
 
 export default function CompanyOverview({ onNavigate }) {
   return (

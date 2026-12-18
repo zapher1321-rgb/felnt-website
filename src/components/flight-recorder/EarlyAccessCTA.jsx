@@ -7,9 +7,7 @@ export default function EarlyAccessCTA() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    const trimmed = email.trim();
-    const target = trimmed ? `${APP_URL}/?email=${encodeURIComponent(trimmed)}` : APP_URL;
-    window.location.href = target;
+    window.location.href = APP_URL;
   }
 
   return (

@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@sentry/react": "^11.28.0",
+    "posthog-js": "^1.465.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

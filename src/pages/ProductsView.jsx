@@ -44,7 +44,7 @@ export default function ProductsView({ onNavigate }) {
         primary={{ label: "Learn more", props: { onClick: () => onNavigate("socialsync") } }}
         secondary={null}
       >
-        <PublishVisual animate={false} className="shadow-[0_40px_90px_-30px_rgba(0,0,0,0.25)]" />
+        <PublishVisual animate={false} />
       </ProductCard>
 
       <PlannedProductCard />

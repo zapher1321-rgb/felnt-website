@@ -1,34 +1,33 @@
 import { useState } from "react";
 import { Button } from "./ui/Button";
 
-export default function Waitlist({ onSubmit }) {
+export default function Waitlist() {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email.trim()) return;
     setSubmitting(true);
+    setError("");
+    setStatus("");
     try {
-      await onSubmit(email);
+      const res = await fetch("/api/v1/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "Request failed");
       setEmail("");
+      setStatus("Thanks — you're on the waitlist.");
     } catch (err) {
       setError("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
-  };
-
-  // Inline fallback: POST to the SocialSync backend waitlist endpoint
-  const submitToBackend = async (emailValue) => {
-    const res = await fetch("/api/v1/waitlist", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: emailValue }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || "Request failed");
   };
 
   return (
@@ -48,6 +47,7 @@ export default function Waitlist({ onSubmit }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={submitting}
+            required
             className="flex-1 rounded-none px-4 py-3 bg-bg text-ink border border-line/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-colors"
             aria-label="Email address"
           />
@@ -59,6 +59,7 @@ export default function Waitlist({ onSubmit }) {
             {submitting ? "Sending…" : "Join"}
           </Button>
         </form>
+        {status && <p className="text-green-500 text-sm mt-2">{status}</p>}
         {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
       </div>
     </section>
